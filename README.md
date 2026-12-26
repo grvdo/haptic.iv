@@ -42,6 +42,10 @@ La vibración de los gatillos de los mandos Xbox One y Series no está soportada
 
 Conecta el mando antes de abrir el juego. Si lo conectas después, puede que no lo detecte hasta reiniciar.
 
+**En qué lo he probado.** En GTA IV 1.0.8.0. En GTA IV: Complete Edition todavía no lo he probado, así que ahí no te sé decir cómo va.
+
+**Con otros mods.** Lo he usado con Gilian Pack y va bien, y funciona junto a mods como Liberty Tweaks. Ojo con los mods que sí cambian cosas del juego (manejo, suspensiones, física...): pueden afectar al funcionamiento del mod.
+
 ---
 
 ## Instalación
@@ -128,16 +132,6 @@ Esto es lo que sé y lo que no.
 - El golpe del arranque del motor llega antes o después del sonido: ajusta `EngineAfterRpmMs`. Solo admite retrasos, no adelantos. Si no se pueden leer las RPM, el arranque sale por tiempo fijo y se ajusta con `EngineStartDelayMs`.
 - Golpes que sientes demasiado secos o duros: `Overdrive = 0`.
 - Si vas con cable, normalmente no hace falta tocar nada.
-
----
-
-## Pruebas
-
-Probado con estos mods y herramientas:
-
-| Mod | Resultado | Notas |
-|---|---|---|
-| IV-SDK .NET 1.9.1 | Bien | |
 
 ---
 

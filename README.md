@@ -87,7 +87,7 @@ Borra `haptic.ivsdk.dll` y `haptic.ini` de `IVSDKDotNet\scripts\`. Si quieres de
 **Cambiar la intensidad.** Hay cuatro niveles: Apagada, Suave, Punto G y Fuerte. Puedes cambiarlos de dos formas:
 
 - Con el teclado, pulsando F10.
-- Con el mando, manteniendo pulsado un botón durante 1 segundo y algo. Por defecto es el botón Back (Select). Lo hice de mantener para que no se active sin querer. Si prefieres otro botón poco usado, por ejemplo el que cambia de arma, ponlo en `ToggleButtonMask` del `.ini` (ahí están los valores de cada botón).
+- Con el mando, manteniendo pulsado un botón durante 1 segundo y algo. Por defecto es la flecha derecha de la cruceta. Lo hice de mantener para que no se active sin querer. Si prefieres otro botón poco usado, por ejemplo Back o el que cambia de arma, ponlo en `ToggleButtonMask` del `.ini` (ahí están los valores de cada botón).
 
 El nivel se guarda y se recuerda la próxima vez que abras el juego. Al cambiarlo sale un mensaje y el mando da un toque corto para que notes el nuevo nivel.
 
@@ -131,17 +131,7 @@ Esto es lo que sé y lo que no.
 
 ---
 
-## Pruebas con mandos
-
-Esta tabla es para anotar qué mandos se probaron y cómo fue. Si pruebas uno, abre un issue con tus datos y lo añado.
-
-| Mando | Resultado | Notas |
-|---|---|---|
-| GameSir Nova Lite 2 | Bien | |
-| Redragon Juno 818 | Bien | |
-| Mando de PS4 | Bien | Con DS4Windows o Steam, que lo hacen ver como XInput |
-
-Los tres se probaron por cable, Bluetooth y 2.4G.
+## Pruebas
 
 Probado con estos mods y herramientas:
 
@@ -188,19 +178,7 @@ Probado con estos mods y herramientas:
 
 ## English summary
 
-haptic.iv is an IV-SDK .NET script that adds subtle, realistic controller rumble to GTA IV: per-weapon recoil (one kick per shot), bumps and curbs with left/right direction, a crash scale from scrape to heavy hit, engine ignition synced to the real engine RPM, a quiet idle that fades as you accelerate, per-vehicle engine character, and very light on-foot haptics. Requires GTA IV 1.0.7.0/1.0.8.0 and IV-SDK .NET, with an XInput controller. Copy `haptic.ivsdk.dll` and `haptic.ini` to `<GTA IV>\IVSDKDotNet\scripts\`. Intensity: F10, or hold a controller button (Back by default). Everything is configurable in `haptic.ini`.
-
----
-
-## Historial
-
-- **2.8** Botón del mando para cambiar la intensidad (mantener pulsado).
-- **2.7** Carácter de motor por vehículo, motos más presentes, motor en reposo, vibraciones a pie.
-- **2.6** Arranque detectado con las RPM reales del motor.
-- **2.5 a 2.3** Ajustes del arranque, apagado al mantener el botón, lado de la puerta, perfiles de motor.
-- **2.2** Forma de golpe seco, roce continuo, conducción tranquila.
-- **2.1** Escala de choques, curvas que no cuentan como baches, mejor dirección izquierda y derecha.
-- **2.0** Hilo háptico propio, retroceso por arma, baches a alta velocidad.
+haptic.iv is an IV-SDK .NET script that adds subtle, realistic controller rumble to GTA IV: per-weapon recoil (one kick per shot), bumps and curbs with left/right direction, a crash scale from scrape to heavy hit, engine ignition synced to the real engine RPM, a quiet idle that fades as you accelerate, per-vehicle engine character, and very light on-foot haptics. Requires GTA IV 1.0.7.0/1.0.8.0 and IV-SDK .NET, with an XInput controller. Copy `haptic.ivsdk.dll` and `haptic.ini` to `<GTA IV>\IVSDKDotNet\scripts\`. Intensity: F10, or hold a controller button (D-pad right by default). Everything is configurable in `haptic.ini`.
 
 ---
 

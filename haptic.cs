@@ -64,7 +64,7 @@ namespace HapticIV
         static float MotorLagRightMs     = 22f;    // lo que tarda el motor agudo
         static float SendIntervalMs      = 8f;     // 8 = hasta 125 envios/seg al mando (sube a 16 si tu mando va por Bluetooth y notas retraso)
         static string ToggleKey          = "F10";  // tecla que cambia la intensidad (nombre de tecla de Windows: F9, F11, Home...)
-        static ushort ToggleButtonMask   = 0x0020; // boton del mando que cambia la intensidad MANTENIENDOLO (0x0020 = Back/Select). Si es una suma, hay que pulsarlos todos a la vez. 0 = desactivado
+        static ushort ToggleButtonMask   = 0x0008; // boton del mando que cambia la intensidad MANTENIENDOLO (0x0008 = cruceta derecha). Si es una suma, hay que pulsarlos todos a la vez. 0 = desactivado
         static float ToggleHoldMs        = 1200f;  // cuanto hay que mantenerlo (ms), para que no se active sin querer
 
         // ---- Baches a mucha velocidad ----

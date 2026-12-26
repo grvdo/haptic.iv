@@ -35,12 +35,12 @@ Funciona como script de IV-SDK .NET. Solo trabaja con mandos XInput (Xbox y comp
 | GTA IV | 1.0.7.0 y 1.0.8.0, que son las versiones que soporta IV-SDK .NET |
 | IV-SDK .NET | Obligatorio. Versión con la que lo compilé y probé: 1.9.1 |
 | .NET Framework | 4.7.2 |
-| Mando | XInput: Xbox 360, Xbox One, Series o compatibles. Los mandos DirectInput puros no funcionan |
+| Mando | Cualquiera con motor de vibración. Si Windows no lo reconoce, usa DS4Windows, Steam u otro programa que lo haga ver como XInput |
 | Sistema | Windows |
 
 La vibración de los gatillos de los mandos Xbox One y Series no está soportada, porque XInput no la expone.
 
-Conecta el mando antes de abrir el juego. Si lo conectas después, puede que no lo detecte hasta reiniciar.
+Puedes conectar el mando antes o después de abrir el juego: si no lo ve, lo vuelve a buscar cada segundo.
 
 **En qué lo he probado.** En GTA IV 1.0.8.0. En GTA IV: Complete Edition todavía no lo he probado, así que ahí no te sé decir cómo va.
 
@@ -137,7 +137,7 @@ Esto es lo que sé y lo que no.
 
 ## Si algo no va
 
-**No vibra nada.** Conecta el mando antes de abrir el juego. Comprueba que el archivo se llame `haptic.ivsdk.dll` y esté en `IVSDKDotNet\scripts\`. Mira que el nivel no esté en Apagada (F10 o el botón del mando).
+**No vibra nada.** Asegúrate de que el mando esté conectado y que Windows lo vea. Comprueba que el archivo se llame `haptic.ivsdk.dll` y esté en `IVSDKDotNet\scripts\`. Mira que el nivel no esté en Apagada (F10 o el botón del mando).
 
 **Mira el log.** En la carpeta del juego, junto a `GTAIV.exe`, el mod crea `haptic_diag.log`. Ahí aparece si arrancó y si pudo leer las RPM del motor (debe decir `EngineRPM=True`).
 
@@ -149,7 +149,7 @@ Esto es lo que sé y lo que no.
 
 ## Límites conocidos
 
-- Solo mandos XInput, y sin vibración de gatillos.
+- Sin vibración de gatillos. Los mandos que no aparecen como XInput en Windows necesitan DS4Windows, Steam o un programa similar.
 - Los IDs de armas de los episodios TLAD y TBoGT pueden no estar reconocidos. Se arreglan con `WeaponMap`.
 - Trepar y el choque contra pared a pie se detectan por movimiento, no por una señal exacta del juego. Puede fallar en casos raros, por ejemplo subiendo escaleras largas.
 - El carácter de motor se asigna por modelo de vehículo. Los que no están en las listas se clasifican por tamaño.
@@ -172,7 +172,7 @@ Esto es lo que sé y lo que no.
 
 ## English summary
 
-haptic.iv is an IV-SDK .NET script that adds subtle, realistic controller rumble to GTA IV: per-weapon recoil (one kick per shot), bumps and curbs with left/right direction, a crash scale from scrape to heavy hit, engine ignition synced to the real engine RPM, a quiet idle that fades as you accelerate, per-vehicle engine character, and very light on-foot haptics. Requires GTA IV 1.0.7.0/1.0.8.0 and IV-SDK .NET, with an XInput controller. Copy `haptic.ivsdk.dll` and `haptic.ini` to `<GTA IV>\IVSDKDotNet\scripts\`. Intensity: F10, or hold a controller button (D-pad right by default). Everything is configurable in `haptic.ini`.
+haptic.iv is an IV-SDK .NET script that adds subtle, realistic controller rumble to GTA IV: per-weapon recoil (one kick per shot), bumps and curbs with left/right direction, a crash scale from scrape to heavy hit, engine ignition synced to the real engine RPM, a quiet idle that fades as you accelerate, per-vehicle engine character, and very light on-foot haptics. Requires GTA IV 1.0.7.0/1.0.8.0 and IV-SDK .NET, with any rumble controller (non-XInput pads work through DS4Windows, Steam or similar). Copy `haptic.ivsdk.dll` and `haptic.ini` to `<GTA IV>\IVSDKDotNet\scripts\`. Intensity: F10, or hold a controller button (D-pad right by default). Everything is configurable in `haptic.ini`.
 
 ---
 

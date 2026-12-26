@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>haptic.ivsdk</AssemblyName>
+    <RootNamespace>HapticIV</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x86</PlatformTarget>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- Carpeta de tu GTA IV (la que tiene GTAIV.exe). COMPILAR.bat la pasa sola.
+         Si compilas a mano con "dotnet build -c Release", cambia esta linea. -->
+    <GameDir Condition="'$(GameDir)' == ''">G:\Juegos\Grand Theft Auto IV - The Complete Edition</GameDir>
+    <!-- Carpeta donde IV-SDK .NET carga los scripts -->
+    <ScriptsDir>$(GameDir)\IVSDKDotNet\scripts</ScriptsDir>
+  </PropertyGroup>
+
+  <!-- IV-SDK .NET: se usa el que tienes instalado en el juego (asi coincide la version) -->
+  <ItemGroup Condition="Exists('$(GameDir)\IVSDKDotNetWrapper.dll')">
+    <Reference Include="IVSDKDotNetWrapper">
+      <HintPath>$(GameDir)\IVSDKDotNetWrapper.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup Condition="!Exists('$(GameDir)\IVSDKDotNetWrapper.dll') And Exists('$(GameDir)\IVSDKDotNet\IVSDKDotNetWrapper.dll')">
+    <Reference Include="IVSDKDotNetWrapper">
+      <HintPath>$(GameDir)\IVSDKDotNet\IVSDKDotNetWrapper.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <!-- Si no hay juego en esta PC (p.ej. compilas en otra maquina), se baja de NuGet (necesita internet) -->
+  <ItemGroup Condition="!Exists('$(GameDir)\IVSDKDotNetWrapper.dll') And !Exists('$(GameDir)\IVSDKDotNet\IVSDKDotNetWrapper.dll')">
+    <PackageReference Include="IVSDKDotNetWrapper" Version="1.9.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <!-- Al compilar, copia la DLL (y el .ini si aun no existe) a la carpeta de scripts del juego.
+       Solo si la carpeta del juego existe. CIERRA EL JUEGO antes de compilar. -->
+  <Target Name="CopiarAlJuego" AfterTargets="Build" Condition="Exists('$(GameDir)')">
+    <MakeDir Directories="$(ScriptsDir)" />
+    <Copy SourceFiles="$(OutDir)haptic.ivsdk.dll" DestinationFolder="$(ScriptsDir)" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\haptic.ini" DestinationFolder="$(ScriptsDir)" Condition="Exists('$(MSBuildProjectDirectory)\haptic.ini') And !Exists('$(ScriptsDir)\haptic.ini')" />
+    <Message Importance="high" Text="haptic.iv copiado a $(ScriptsDir)" />
+  </Target>
+
+</Project>

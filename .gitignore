@@ -1,0 +1,5 @@
+bin/
+obj/
+GameDir.txt
+Release_*/
+_tmp_*/

@@ -2,7 +2,7 @@
 setlocal EnableExtensions EnableDelayedExpansion
 cd /d "%~dp0"
 title haptic.iv - Compilar
-set "VERSION=2.8"
+set "VERSION=1.3"
 
 echo ============================================================
 echo   haptic.iv v%VERSION% - Compilar y preparar la release

@@ -39,7 +39,7 @@ namespace HapticIV
     /// </summary>
     public class Main : Script
     {
-        const string ModVersion      = "2.8";
+        const string ModVersion      = "1.3";
         const int    IniVersionNeeded = 8;      // un .ini con IniVersion menor a este es de una version anterior: se ignora y se avisa en pantalla
 
         // ======================= AJUSTES =======================
@@ -1133,7 +1133,7 @@ namespace HapticIV
             {
                 firstTickDone = true;
                 Diag("Script cargado y recibiendo ticks. Perfil=" + ProfileName[profile]);
-                try { ShowSubtitleMessage(iniOutdated ? "haptic.iv: tu .ini es antiguo, reemplazalo por el de la v2.8" : "haptic.iv v" + ModVersion + " activo - " + ToggleKey + " cambia la intensidad"); } catch { }
+                try { ShowSubtitleMessage(iniOutdated ? "haptic.iv: tu .ini es antiguo, reemplazalo por el de la v1.3" : "haptic.iv v" + ModVersion + " activo - " + ToggleKey + " cambia la intensidad"); } catch { }
             }
             try { TickInner(); }
             catch (Exception ex)
